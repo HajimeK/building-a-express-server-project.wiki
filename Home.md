@@ -74,10 +74,32 @@ By setting allowJS to true in the config file, you. can follow the following app
 
 ## Unit testing
 
-Expert Approach to Testing
+### Expert Approach to Testing
 
     Start with the simplest tests to identify any major failures early on
     Add tests for more complex situation and edge cases
     Test for graceful error handling
     Add more tests as needed
+
+### Test Design
+
+#### Test Design Best Practices
+
+    Test file structure and file names should match the app.
+    Describe and name the tests to be easy to read and maintain.
+    Design app features with pseudo code to inform tests.
+        Pseudo code provides an overview of the application complexity and finds the easiest pieces of the test to write, build, refactor, and reiterate.
+
+#### DRY (Don't Repeat Yourself)
+
+    Write short tests that allow you to pinpoint why the test is failing.
+        Try writing short, uncomplicated tests by first starting with an object with data that should pass and test each value in the object.
+        Try this again with an object with data that should fail unless the appropriate error is passed to ensure error handling is a standard, not an afterthought.
+
+#### Tests should be reliable
+
+    Tests should only fail when there are bugs in the tested code.
+    Avoid conflicts with other tests.
+    Call the correct objects for each test. The wrong objects may have the wrong input and create an error.
+    Import the correct file for the test to avoid errors.
 
