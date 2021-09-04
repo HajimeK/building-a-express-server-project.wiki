@@ -103,3 +103,26 @@ By setting allowJS to true in the config file, you. can follow the following app
     Call the correct objects for each test. The wrong objects may have the wrong input and create an error.
     Import the correct file for the test to avoid errors.
 
+### Setting up Jasmine
+
+Install Jasmine:
+
+    To install Jasmine run:
+
+    npm i jasmine 
+
+    Add a reporter for outputting Jasmine results to the terminal:
+
+    npm i jasmine-spec-reporter
+
+    Add type definitions for Jasmine with :
+
+    npm i --save-dev @types/jasmine
+
+Add Testing Scripts:
+
+    Find the scripts object in the package.json and add the following to run jasmine:
+
+    "jasmine": "jasmine"
+
+
