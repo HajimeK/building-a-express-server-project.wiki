@@ -170,6 +170,85 @@ Add Testing Scripts:
 
     Find the scripts object in the package.json and add the following to run jasmine:
 
-    "jasmine": "jasmine"
+```
+    "jasmine --config=spec/jasmine.json"
+```
 
+#### Test script
+
+Define unit test as below.
+```
+describe(“suite description”, () => {
+    it(“describes the spec”, () => {
+        const myVar = true;
+        expect(myVar).toBe(true);
+    });
+}); 
+```
+
+Comparisons
+
+Can compare strings, numbers, objects, or arrays
+```
+.toEqual(expected value)checks if the tested object is the same object
+```
+Test Types
+Truthiness
+```
+    .toBeTruthy()passes when
+        The expectation has any non-zero value
+        The expectation evaluates to true
+    .toBeFalsy()passes when the value is:
+        0
+        '' (an empty string)
+        undefined
+        null
+        NaN
+    If you just need the Boolean value of false, use .toEqual()
+```
+
+Numerical Matchers
+```
+    .toBeCloseTo(expected value, precision)
+        Passes if a value is within a specified precision of the expected value
+        Precision is optional and is represented the number of decimal points to check (defaults to 2)
+    .toBeGreaterThan(expected value)
+    .toBeLessThan(expected value)
+    .toBeGreaterThanOrEqual(expected value)
+    .toBeLessThanOrEqual(expected value)
+```
+
+Negating Other Matchers
+```
+    In JavaScript, use the ! to negate
+    In TypeScript, use not
+    In Jasmine, use .not
+```
+
+Exceptions
+```
+    .toThrow(expected value)
+    .toThrowError(expected value, expected message) (expected value and expected message are optional)
+```
+
+Other Matchers
+```
+    .toContain(expected value)
+    .toMatch(expected value)
+    .toBeDefined()
+    .toBeUndefined()
+    .toBeNull()
+    .toBeNan()
+    Custom matchers https://jasmine.github.io/tutorials/custom_matcher
+```
+
+
+```
+describe(“suite description”, () => {
+    it(“describes the spec”, () => {
+        const myVar = true;
+        expect(myVar).toBe(true);
+    });
+}); 
+```
 
