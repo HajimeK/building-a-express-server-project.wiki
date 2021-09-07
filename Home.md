@@ -252,3 +252,57 @@ describe(“suite description”, () => {
 }); 
 ```
 
+#### Testing with asynchronous code
+
+Testing Asynchronous Code
+
+The key to testing async code is letting Jasmine know when it’s ready to be tested.
+
+##### Using async/await syntax makes testing easier
+
+        Jasmine syntax mimics JavaScript syntax
+        Add async before the asynchronous function call
+        Add await before the return
+        Testing occurs after the return
+
+#####    Using promise syntax with Jasmine
+
+        Promise values are included in the return statement
+        Test is run in the .then() statement that is chained to the return value
+
+#####    Testing promise resolution and rejection with ES6 Promise Matchers Library
+
+        .toBeResolved() tests if a promise is resolved and will return true if the promise is resolved
+        .toBeRejected() tests if a promise is rejected and will return true if the promise is rejected
+        .toBeRejectedWith(expected value) tests if the expected error is returned
+
+#### End Point Testing
+
+Adding a Framework for Endpoint Testing
+
+Endpoint testing is not native to Jasmine and requires a third-party framework, like Supertest to test the status of responses from servers.
+Setting Up Endpoint Testing
+
+    Install Supertest as a dependency.
+```
+$ npm i supertest
+```
+    Add type definition to allow the code to compile without TypeScript errors.
+```
+$ npm i --save-dev @types/supertest. 
+```
+    Import SuperTest in the spec file.
+```
+import supertest from 'supertest';
+import app from '../index';
+
+const request = supertest(app);
+describe('Test endpoint responses', () => {
+    it('gets the api endpoint', async (done) => {
+        const response = await request.get('/api');
+        expect(response.status).toBe(200);
+        done();
+    }
+)});
+```
+    Create and Run Tests
