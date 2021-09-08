@@ -306,3 +306,17 @@ describe('Test endpoint responses', () => {
 )});
 ```
     Create and Run Tests
+
+### Express server development with TypeScript
+
+```
+npm init
+```
+
+After setting up tests and others as stated above, run below.
+
+```
+npm i express
+npm i --save-dev @types/express
+npm i --save-dev nodemon
+```
