@@ -191,6 +191,13 @@ Add type definitions for Jasmine with :
 npm i --save-dev @types/jasmine
 ```
 
+For express, user supertest additionally.
+
+```
+npm i -D supertest
+npm i -D @types/supertest
+```
+
 Add Testing Scripts:
 Find the scripts object in the package.json and add the following to run jasmine:
 
