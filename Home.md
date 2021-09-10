@@ -8,46 +8,65 @@ To Complete This Exercise:
 
 Note: some of these steps have already been completed for you if you are doing the exercise in the classroom workspace.
 
-    Move index.js to src/index.ts
-    Initialize npm and add your details
+Move index.js to src/index.ts
 
-    npm init -y
+```
+mv ./index.js ./src/index.tx
+```
 
-    Add typescript, ts-node and @types/node definitions to dev dependencies.
+Initialize npm and add your details
 
-    npm i --save-dev typescript
-    npm i --save-dev ts-node 
-    npm i --save-dev @types/node
+```
+npm init -y
+```
 
-    Add the default TypeScript configuration file.
+Add typescript, ts-node and @types/node definitions to dev dependencies.
 
-    npx tsc --init
+```
+npm i --save-dev typescript
+npm i --save-dev ts-node 
+npm i --save-dev @types/node
+```
 
-    Add a build script to your package.json file
+Add the default TypeScript configuration file.
 
+```
+npx tsc --init
+```
+
+Add a build script to your package.json file
+
+```
     "build": "npx tsc"
+```
 
-    Check the configuration file tsconfig.json and apply the following settings:
+Check the configuration file tsconfig.json and apply the following settings:
 
-    "target": "es5",
-    "lib": ["ES6"],
-    "outDir": "./build",
-    "strict": true,
-    "noImplicitAny": true
+```
+"target": "es5",
+"lib": ["ES6"],
+"outDir": "./build",
+"strict": true,
+"noImplicitAny": true
+```
 
-    and exclude checking of node modules by adding an "exclude" parameter after the "compilerOptions"
+and exclude checking of node modules by adding an "exclude" parameter after the "compilerOptions"
 
-    "exclude": ["node_modules"]
+```
+"exclude": ["node_modules", "./dist", "build", "spec"]
+```
 
-    Run the build script
+Run the build script
 
-    npm run build
+```
+npm run build
+```
 
-    Run the completed index file
+Run the completed index file
 
-    node build/.
-
-
+```
+node build/.
+```
 
 ### Best practices
 
@@ -90,13 +109,13 @@ TypeScript is great at staying up to date with what's available in EcmaScript, j
 
 ### Migration Strategies
 
-    Look at the project structure
-    Decide whether to migrate all at once or file-by-file.
-    Add Typescript to each service if project uses microservice architecture.
-    For monolithic architecture, move to a src/dist to keep working files separate from complied Javascript.
-        Check if this affects any of the other paths within the project, as they might not be automatically updated (although most IDEs do).
-        If it doesn't automatically update, you can use a path module.
-    To exclude folders you don't want to be migrated, utilize the configuration file.
+Look at the project structure
+Decide whether to migrate all at once or file-by-file.
+Add Typescript to each service if project uses microservice architecture.
+For monolithic architecture, move to a src/dist to keep working files separate from complied JavaScript.
+Check if this affects any of the other paths within the project, as they might not be automatically updated (although most IDEs do).
+If it doesn't automatically update, you can use a path module.
+To exclude folders you don't want to be migrated, utilize the configuration file.
 
 Third-party Module Type Definitions
 
@@ -123,19 +142,19 @@ By setting allowJS to true in the config file, you. can follow the following app
 
 ### Expert Approach to Testing
 
-    Start with the simplest tests to identify any major failures early on
-    Add tests for more complex situation and edge cases
-    Test for graceful error handling
-    Add more tests as needed
+- Start with the simplest tests to identify any major failures early on
+- Add tests for more complex situation and edge cases
+- Test for graceful error handling
+- Add more tests as needed
 
 ### Test Design
 
 #### Test Design Best Practices
 
-    Test file structure and file names should match the app.
-    Describe and name the tests to be easy to read and maintain.
-    Design app features with pseudo code to inform tests.
-        Pseudo code provides an overview of the application complexity and finds the easiest pieces of the test to write, build, refactor, and reiterate.
+- Test file structure and file names should match the app.
+- Describe and name the tests to be easy to read and maintain.
+- Design app features with pseudo code to inform tests.
+-- Pseudo code provides an overview of the application complexity and finds the easiest pieces of the test to write, build, refactor, and reiterate.
 
 #### DRY (Don't Repeat Yourself)
 
@@ -154,24 +173,29 @@ By setting allowJS to true in the config file, you. can follow the following app
 
 Install Jasmine:
 
-    To install Jasmine run:
-
-    npm i jasmine 
-
-    Add a reporter for outputting Jasmine results to the terminal:
-
-    npm i jasmine-spec-reporter
-
-    Add type definitions for Jasmine with :
-
-    npm i --save-dev @types/jasmine
-
-Add Testing Scripts:
-
-    Find the scripts object in the package.json and add the following to run jasmine:
+To install Jasmine run:
 
 ```
-    "jasmine --config=spec/jasmine.json"
+npm i jasmine 
+```
+
+Add a reporter for outputting Jasmine results to the terminal:
+
+```
+npm i jasmine-spec-reporter
+```
+   
+Add type definitions for Jasmine with :
+
+```
+npm i --save-dev @types/jasmine
+```
+
+Add Testing Scripts:
+Find the scripts object in the package.json and add the following to run jasmine:
+
+```
+"jasmine": "jasmine --config=spec/jasmine.json"
 ```
 
 #### Test script
@@ -283,15 +307,20 @@ Adding a Framework for Endpoint Testing
 Endpoint testing is not native to Jasmine and requires a third-party framework, like Supertest to test the status of responses from servers.
 Setting Up Endpoint Testing
 
-    Install Supertest as a dependency.
+Install Supertest as a dependency.
+
 ```
 $ npm i supertest
 ```
-    Add type definition to allow the code to compile without TypeScript errors.
+
+Add type definition to allow the code to compile without TypeScript errors.
+
 ```
 $ npm i --save-dev @types/supertest. 
 ```
-    Import SuperTest in the spec file.
+
+Import SuperTest in the spec file.
+
 ```
 import supertest from 'supertest';
 import app from '../index';
@@ -305,7 +334,8 @@ describe('Test endpoint responses', () => {
     }
 )});
 ```
-    Create and Run Tests
+
+Create and Run Tests
 
 ### Express server development with TypeScript
 
