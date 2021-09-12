@@ -23,6 +23,7 @@ npm init -y
 Add typescript, ts-node and @types/node definitions to dev dependencies.
 
 ```
+npm i @types/node
 npm i --save-dev typescript
 npm i --save-dev ts-node 
 npm i --save-dev @types/node
